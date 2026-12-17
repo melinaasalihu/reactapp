@@ -5,28 +5,25 @@ import About from '../screens/About';
 
 const Stack = createStackNavigator();
 
-const screenOptionStyle = {
-    headerStyle: {
-        backgroundColor: '#FF6347',
-    },
-    headerTintColor: "white",
-}
+const screenOptions = {
+    headerShown: false,
+    animation: 'slide_from_right',
+};
 
-
-const MainStackNavigator = ({navigation}) => {
-    return(
-        <Stack.Navigator screenOptions={screenOptionStyle}>
+const MainStackNavigator = () => {
+    return (
+        <Stack.Navigator screenOptions={screenOptions}>
             <Stack.Screen name="Home" component={Home} />
         </Stack.Navigator>
     );
-}
+};
 
-const AboutStackNavigator = ({navigation}) => {
-    return(
-        <Stack.Navigator screenOptions={screenOptionStyle}>
+const AboutStackNavigator = () => {
+    return (
+        <Stack.Navigator screenOptions={screenOptions}>
             <Stack.Screen name="About" component={About} />
         </Stack.Navigator>
     );
-}
+};
 
-export {MainStackNavigator, AboutStackNavigator };
+export { MainStackNavigator, AboutStackNavigator };

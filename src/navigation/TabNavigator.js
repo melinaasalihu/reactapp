@@ -1,46 +1,36 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MainStackNavigator, AboutStackNavigator } from './StackNavigator';
-import { MaterialCommunityIcons } from '@expo/vector-icons'; 
+import { Ionicons } from '@expo/vector-icons';
 
 const Tab = createBottomTabNavigator();
 
 const BottomTabNavigator = () => {
-    return(
+    return (
         <Tab.Navigator
-            tabBarOptions={{
-                activeTintColor: 'white',
-                inactiveTintColor: 'lightgray',
-                style: {
-                    backgroundColor: '#FF6347',
+            screenOptions={({ route }) => ({
+                headerShown: false,
+                tabBarShowLabel: false,
+                tabBarActiveTintColor: '#FFFFFF',
+                tabBarInactiveTintColor: '#AAB2BF',
+                tabBarStyle: {
+                    height: 64,
+                    backgroundColor: '#29364A',
+                    borderTopWidth: 0,
+                    elevation: 10,
                 },
-                labelStyle: {
-                    fontSize: 12,
-                }
-            }}
+                tabBarIcon: ({ color, focused }) => {
+                    const name = route.name === 'Home'
+                        ? (focused ? 'home' : 'home-outline')
+                        : (focused ? 'laptop' : 'laptop-outline');
+                    return <Ionicons name={name} size={29} color={color} />;
+                },
+            })}
         >
-            <Tab.Screen 
-                name="Home"
-                component={MainStackNavigator}
-                options={{
-                    tabBarLabel: 'Home',
-                    tabBarIcon: ({color}) => (
-                        <MaterialCommunityIcons name="home" size={26} color={color} />
-                    ),
-                }}
-            />
-              <Tab.Screen 
-                name="About"
-                component={AboutStackNavigator}
-                options={{
-                    tabBarLabel: 'About',
-                    tabBarIcon: ({color}) => (
-                        <MaterialCommunityIcons name="video-stabilization" size={26} color={color} />
-                    )
-                }}
-            />
+            <Tab.Screen name="Home" component={MainStackNavigator} />
+            <Tab.Screen name="About" component={AboutStackNavigator} />
         </Tab.Navigator>
     );
-}
+};
 
 export default BottomTabNavigator;
