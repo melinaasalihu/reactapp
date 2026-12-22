@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { products } from '../data/products';
 
 const categories = [
     { name: 'Tablet', icon: 'tablet-portrait-outline' },
@@ -16,50 +17,7 @@ const categories = [
     { name: 'Keyboard', icon: 'hardware-chip-outline' },
 ];
 
-const products = [
-    {
-        id: 1,
-        name: 'iPad 8',
-        category: 'Tablet',
-        description: 'Lorem ipsum dolor sit amet, ut labore et dolore magna aliqua.',
-        price: '$880',
-        image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=500&q=85',
-    },
-    {
-        id: 2,
-        name: 'Iphone X',
-        category: 'iPhone',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, quis nostrud exercitation.',
-        price: '$750',
-        image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=500&q=85',
-    },
-    {
-        id: 3,
-        name: 'Samsung S21',
-        category: 'Samsung',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, quis nostrud exercitation.',
-        price: '$990',
-        image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=85',
-    },
-    {
-        id: 4,
-        name: 'Wireless Mouse',
-        category: 'Mouse',
-        description: 'Ergonomic wireless mouse with smooth and precise control.',
-        price: '$120',
-        image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=500&q=85',
-    },
-    {
-        id: 5,
-        name: 'Mechanical Keyboard',
-        category: 'Keyboard',
-        description: 'Compact mechanical keyboard for work and gaming.',
-        price: '$240',
-        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=85',
-    },
-];
-
-const Home = () => {
+const Home = ({ navigation }) => {
     const [showAll, setShowAll] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState('Tablet');
     const visibleProducts = showAll ? products : products.slice(0, 3);
@@ -101,7 +59,11 @@ const Home = () => {
 
                 <View style={styles.productsList}>
                     {visibleProducts.map((product) => (
-                        <View key={product.id} style={styles.productCard}>
+                        <Pressable
+                            key={product.id}
+                            style={({ pressed }) => [styles.productCard, pressed && styles.productCardPressed]}
+                            onPress={() => navigation.navigate('ProductDetail', { productId: product.id })}
+                        >
                             <Image source={{ uri: product.image }} style={styles.productImage} resizeMode="cover" />
                             <View style={styles.productInfo}>
                                 <Text style={styles.productName}>{product.name}</Text>
@@ -111,7 +73,7 @@ const Home = () => {
                                     <Text style={styles.priceText}>{product.price}</Text>
                                 </View>
                             </View>
-                        </View>
+                        </Pressable>
                     ))}
                 </View>
 
@@ -169,6 +131,7 @@ const styles = StyleSheet.create({
     },
     productsList: { paddingHorizontal: 24, gap: 22 },
     productCard: { flexDirection: 'row', minHeight: 150 },
+    productCardPressed: { opacity: 0.75 },
     productImage: { width: 148, height: 150, borderRadius: 12, backgroundColor: '#E7EAF0' },
     productInfo: { flex: 1, marginLeft: 14, paddingTop: 6, paddingRight: 2 },
     productName: { color: '#252E3C', fontSize: 19, lineHeight: 23, fontWeight: '800' },

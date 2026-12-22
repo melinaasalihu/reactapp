@@ -1,0 +1,42 @@
+export const products = [
+    {
+        id: 1,
+        name: 'iPad 8',
+        category: 'Tablet',
+        description: 'Lorem ipsum dolor sit amet, ut labore et dolore magna aliqua.',
+        price: '$880',
+        image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=500&q=85',
+    },
+    {
+        id: 2,
+        name: 'Iphone X',
+        category: 'iPhone',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, quis nostrud exercitation.',
+        price: '$750',
+        image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=500&q=85',
+    },
+    {
+        id: 3,
+        name: 'Samsung S21',
+        category: 'Samsung',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, quis nostrud exercitation.',
+        price: '$990',
+        image: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=85',
+    },
+    {
+        id: 4,
+        name: 'Wireless Mouse',
+        category: 'Mouse',
+        description: 'Ergonomic wireless mouse with smooth and precise control.',
+        price: '$120',
+        image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=500&q=85',
+    },
+    {
+        id: 5,
+        name: 'Mechanical Keyboard',
+        category: 'Keyboard',
+        description: 'Compact mechanical keyboard for work and gaming.',
+        price: '$240',
+        image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=85',
+    },
+];
